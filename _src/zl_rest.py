@@ -34,7 +34,7 @@ def head(pg, title, desc):
 <link rel="icon" href="{pg.b}assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{pg.b}assets/site.css?v={VER}">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -59,7 +59,7 @@ def top(pg):
 def page_head(pg, title, lead='', img=None, alt=''):
     title = title.replace('Gesellschaftsgründungen', 'Gesellschafts­gründungen')
     n = (KEYS.index(pg.key) + 1) if pg.key in KEYS else 0
-    k = f'<span>§ {n}</span>' if n else '<span>§</span>'
+    k = f'<span>{n:02d}</span>' if n else ''
     return f'''<div class="ph">
   {top(pg)}
   <div class="wrap ph-in">
@@ -175,7 +175,7 @@ def page_home(l):
     svc = services_list(l)
     awards = ''.join(f'<img src="{pg.b}img/{f}" alt="{e(UI[l]["award"])} {y}" width="64" height="64">' for f, y in AWARDS)
     roman = ['I', 'II', 'III', 'IV']
-    wid = ''.join(f'<article class="widget" data-reveal><span class="w-n">{roman[j]}.</span><h3 class="h3">{e(x["title"].rstrip(":"))}</h3>' + ''.join(f'<p>{e(t)}</p>' for t in ps) + '</article>' for j, (x, ps) in enumerate(zip(w, paras)))
+    wid = ''.join(f'<article class="widget" data-reveal><span class="w-n">{j + 1:02d}</span><h3 class="h3">{e(x["title"].rstrip(":"))}</h3>' + ''.join(f'<p>{e(t)}</p>' for t in ps) + '</article>' for j, (x, ps) in enumerate(zip(w, paras)))
     seals = ''.join(f'<li data-reveal><img src="{pg.b}img/{f}" alt="{e(UI[l]["award"])} {y} – {UI[l]["award_by"]}" width="900" height="900" loading="lazy"><span>{y}</span></li>' for f, y in AWARDS)
     art = 0
     toc = ''
@@ -183,13 +183,13 @@ def page_home(l):
         rows_ = ''
         for x in [x for x in svc if x['group'] == gk]:
             art += 1
-            rows_ += (f'<li><a href="{pg.href("services")}#{x["uid"]}"{" lang=\"de\"" if x["de_only"] else ""}><span class="tc-n">Art. {art}</span>'
+            rows_ += (f'<li><a href="{pg.href("services")}#{x["uid"]}"{" lang=\"de\"" if x["de_only"] else ""}><span class="tc-n">{art:02d}</span>'
                       f'<span class="tc-t"><b>{e(x["title"])}</b><small>{e(excerpt(x["html"]))}</small></span><img src="{pg.b}img/{x["icon"]}" alt="" width="40" height="40">{ARR}</a></li>')
         toc += f'<div class="toc-g" data-reveal><h3 class="toc-h">{e(g)}</h3><ol class="toc">{rows_}</ol></div>'
     partners = [(i, m) for i, m in enumerate(d['team']) if 'Partner' in ' '.join(roles(m))]
     intro_faces = ''.join(f'<img src="{pg.b}img/{team_img(m)}" alt="" width="800" height="660" loading="lazy">' for i, m in partners)
     pcards = ''.join(f'<li data-reveal>{person_card(pg, m, i, True)}</li>' for i, m in partners)
-    ix = lambda n_, t_, sub='': f'<header class="art-k"><span class="art-n" aria-hidden="true">§ {n_}</span><h2 class="h2" id="a{n_}" data-reveal>{e(t_)}</h2>{f"<p class=lead data-reveal>{e(sub)}</p>" if sub else ""}</header>'
+    ix = lambda n_, t_, sub='': f'<header class="art-k"><span class="art-n" aria-hidden="true">{n_:02d}</span><h2 class="h2" id="a{n_}" data-reveal>{e(t_)}</h2>{f"<p class=lead data-reveal>{e(sub)}</p>" if sub else ""}</header>'
     heads = lambda k: [T(x) for x in re.findall(r'<h2>(.*?)</h2>', d[k], re.S)]
     desc = {
         'services': f"{len(svc)} {h['ex_fields']} · {UI[l]['groups'][0]} & {UI[l]['groups'][1]}",
@@ -252,7 +252,7 @@ def page_home(l):
   </div>
 </div></section>
 <section class="sec explore" aria-labelledby="t-h"><div class="wrap ex-in">
-  <div class="ex-list"><p class="art-n light" aria-hidden="true">§ 5</p><h2 id="t-h" class="h2" data-reveal>{e(h['explore'])}</h2><ol>{rows}</ol></div>
+  <div class="ex-list"><p class="art-n light" aria-hidden="true">05</p><h2 id="t-h" class="h2" data-reveal>{e(h['explore'])}</h2><ol>{rows}</ol></div>
   <div class="ex-media" aria-hidden="true" data-reveal>{frames}</div>
 </div></section>
 </main>
@@ -472,7 +472,7 @@ def write(rel, s):
     open(p, 'w', encoding='utf-8', newline='\n').write(s)
 
 
-css = open(os.path.join(ROOT, '_src/zl5.css'), encoding='utf-8').read()
+css = open(os.path.join(ROOT, '_src/zl6.css'), encoding='utf-8').read()
 VER = __import__('hashlib').md5((css + open(os.path.join(OUT, 'assets/site.js'), encoding='utf-8').read() + open(__file__, encoding='utf-8').read()).encode()).hexdigest()[:8]
 open(os.path.join(OUT, 'assets/site.css'), 'w', encoding='utf-8', newline='\n').write(css)
 
