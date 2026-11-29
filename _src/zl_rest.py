@@ -34,7 +34,7 @@ def head(pg, title, desc):
 <link rel="icon" href="{pg.b}assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{pg.b}assets/site.css?v={VER}">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -49,7 +49,7 @@ def top(pg):
     return f'''<a class="skip" href="#main">{UI[l]["skip"]}</a>
 <header class="bar">
   <div class="wrap bar-in">
-    <a class="logo" href="{pg.href('home')}" aria-label="{e(UI[l]['name'])} – {UI[l]['home']}"><img src="{pg.b}img/logo-white.svg" alt="{e(UI[l]['name'])}" width="200" height="42"></a>
+    <a class="logo" href="{pg.href('home')}" aria-label="{e(UI[l]['name'])} – {UI[l]['home']}"><img src="{pg.b}img/logo.svg" alt="{e(UI[l]['name'])}" width="200" height="42"></a>
     <nav class="nav" id="menu" aria-label="{e(UI[l]['name'])}">{links}<span class="langs">{lg}</span></nav>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span></span><span></span><span class="vh">{UI[l]['menu']}</span></button>
   </div>
@@ -58,13 +58,16 @@ def top(pg):
 
 def page_head(pg, title, lead='', img=None, alt=''):
     title = title.replace('Gesellschaftsgründungen', 'Gesellschafts­gründungen')
+    n = (KEYS.index(pg.key) + 1) if pg.key in KEYS else 0
+    k = f'<span>§ {n}</span>' if n else '<span>§</span>'
     return f'''<div class="ph">
-  <div class="ph-bg"><img src="{pg.b}img/{img or HEADIMG['home']}" alt="{e(alt)}" width="2000" height="833"></div>
   {top(pg)}
   <div class="wrap ph-in">
-    <h1 id="h1" class="h1" data-load>{e(title)}</h1>
-    {f'<p class="ph-lead" data-load style="--d:1">{e(lead)}</p>' if lead else ''}
+    <p class="ph-k" data-load>{k}{e(UI[pg.l]['name'])}</p>
+    <h1 id="h1" class="h1" data-load style="--d:1">{e(title)}</h1>
+    {f'<p class="ph-lead" data-load style="--d:2">{e(lead)}</p>' if lead else ''}
   </div>
+  <figure class="wrap ph-fig" data-load style="--d:3"><span><img src="{pg.b}img/{img or HEADIMG['home']}" alt="{e(alt)}" width="2000" height="833"></span></figure>
 </div>
 '''
 
@@ -92,6 +95,7 @@ def footer(pg):
     other = 'en' if l == 'de' else 'de'
     return f"""<footer class="foot">
   <div class="wrap">
+    <p class="foot-name" aria-hidden="true">Zanetti</p>
     <div class="foot-grid">
       {offs}
       <div class="f-off"><h3>{e(X[l]['links'])}</h3><p><a href="{pg.href('imprint')}">{e(UI[l]['imprint'])}</a><br><a href="{pg.href('privacy')}">{e(UI[l]['privacy'])}</a><br><a href="{pg.href(pg.key, other)}" lang="{other}" hreflang="{other}">{'English' if l == 'de' else 'Deutsch'}</a></p></div>
@@ -141,11 +145,11 @@ H = {
  'de': dict(team_n='Fachleute im Team', offices_n='Standorte', offices_l='Zug · Zürich · Schwyz', awards='Top Anwaltskanzlei', awards_l='Bilanz & PME 2024 – 2026', partners_n='Partner', ex_fields='Rechtsgebiete', ex_fields_t='Rechtsgebiete', ex_pubs='Publikationen', intro_l='Beratung und Prozessführung aus einer Hand – in Baar, Regensdorf und Immensee.',
             fields='Unsere Rechtsgebiete', fields_sub='Von der Beratung bis zur Prozessführung – wählen Sie ein Gebiet für die ausführliche Beschreibung.',
             partners='Die Partner', partners_sub='Ein gewachsener Zusammenschluss erfahrener und spezialisierter Rechtsanwälte.', see='Zum ganzen Team',
-            where='Drei Standorte, ein Team', where_sub='Sie erreichen uns wie folgt:', explore='Mehr entdecken'),
+            where='Drei Standorte, ein Team', where_sub='Sie erreichen uns wie folgt:', explore='Mehr entdecken', firm='Die Kanzlei', idx='Verzeichnis'),
  'en': dict(team_n='people on the team', offices_n='offices', offices_l='Zug · Zürich · Schwyz', awards='Top Law Firm', awards_l='Bilanz & PME 2024 – 2026', partners_n='Partners', ex_fields='areas of law', ex_fields_t='Areas of law', ex_pubs='publications', intro_l='Advice and litigation from one team – in Baar, Regensdorf and Immensee.',
             fields='Our areas of law', fields_sub='From advice to litigation – choose an area for the full description.',
             partners='The partners', partners_sub='An established association of experienced and specialised lawyers.', see='Meet the whole team',
-            where='Three offices, one team', where_sub='You can reach us as follows:', explore='Explore'),
+            where='Three offices, one team', where_sub='You can reach us as follows:', explore='Explore', firm='The firm', idx='Index'),
 }
 
 
@@ -170,17 +174,22 @@ def page_home(l):
              ('pubs', HEADIMG['pubs']), ('contact', HEADIMG['contact']), ('members', HEADIMG['members'])]
     svc = services_list(l)
     awards = ''.join(f'<img src="{pg.b}img/{f}" alt="{e(UI[l]["award"])} {y}" width="64" height="64">' for f, y in AWARDS)
-    wid = ''
-    for j, (x, ps) in enumerate(zip(w, paras)):
-        wid += (f'<article class="widget glass" data-reveal><span class="w-n">{j + 1:02d}</span>'
-                f'<h3 class="h3">{e(x["title"].rstrip(":"))}</h3>' + ''.join(f'<p>{e(t)}</p>' for t in ps) + '</article>')
+    roman = ['I', 'II', 'III', 'IV']
+    wid = ''.join(f'<article class="widget" data-reveal><span class="w-n">{roman[j]}.</span><h3 class="h3">{e(x["title"].rstrip(":"))}</h3>' + ''.join(f'<p>{e(t)}</p>' for t in ps) + '</article>' for j, (x, ps) in enumerate(zip(w, paras)))
     seals = ''.join(f'<li data-reveal><img src="{pg.b}img/{f}" alt="{e(UI[l]["award"])} {y} – {UI[l]["award_by"]}" width="900" height="900" loading="lazy"><span>{y}</span></li>' for f, y in AWARDS)
-    yrs = sorted(y for f, y in AWARDS)
-    fields = ''.join(f'<a class="field glass" href="{pg.href("services")}#{x["uid"]}"{" lang=\"de\"" if x["de_only"] else ""} data-reveal><img src="{pg.b}img/{x["icon"]}" alt="" width="40" height="40"><b>{e(x["title"])}</b><span>{e(excerpt(x["html"]))}</span>{ARR}</a>' for x in svc)
-    fields += f'<a class="field field-cta" href="{pg.href("services")}" data-reveal><b>{e(d["services_title"])}</b><span>{e(UI[l]["groups"][0])} · {e(UI[l]["groups"][1])}</span>{ARR}</a>'
+    art = 0
+    toc = ''
+    for g, gk in ((UI[l]['groups'][0], 'beratung'), (UI[l]['groups'][1], 'prozess')):
+        rows_ = ''
+        for x in [x for x in svc if x['group'] == gk]:
+            art += 1
+            rows_ += (f'<li><a href="{pg.href("services")}#{x["uid"]}"{" lang=\"de\"" if x["de_only"] else ""}><span class="tc-n">Art. {art}</span>'
+                      f'<span class="tc-t"><b>{e(x["title"])}</b><small>{e(excerpt(x["html"]))}</small></span><img src="{pg.b}img/{x["icon"]}" alt="" width="40" height="40">{ARR}</a></li>')
+        toc += f'<div class="toc-g" data-reveal><h3 class="toc-h">{e(g)}</h3><ol class="toc">{rows_}</ol></div>'
     partners = [(i, m) for i, m in enumerate(d['team']) if 'Partner' in ' '.join(roles(m))]
     intro_faces = ''.join(f'<img src="{pg.b}img/{team_img(m)}" alt="" width="800" height="660" loading="lazy">' for i, m in partners)
     pcards = ''.join(f'<li data-reveal>{person_card(pg, m, i, True)}</li>' for i, m in partners)
+    ix = lambda n_, t_, sub='': f'<header class="art-k"><span class="art-n" aria-hidden="true">§ {n_}</span><h2 class="h2" id="a{n_}" data-reveal>{e(t_)}</h2>{f"<p class=lead data-reveal>{e(sub)}</p>" if sub else ""}</header>'
     heads = lambda k: [T(x) for x in re.findall(r'<h2>(.*?)</h2>', d[k], re.S)]
     desc = {
         'services': f"{len(svc)} {h['ex_fields']} · {UI[l]['groups'][0]} & {UI[l]['groups'][1]}",
@@ -195,52 +204,55 @@ def page_home(l):
     frames = ''.join(f'<img src="{pg.b}img/{im}" alt="" width="2000" height="833" loading="lazy" data-ex="{j}"{" class=\"on\"" if j == 0 else ""}>' for j, (k, im) in enumerate(pages))
     s = head(pg, f"{UI[l]['name']} – Zug · Zürich · Schwyz", T(d['home_title']))
     s += '<body class="home">\n'
-    s += f"""<div class="ph home-ph">
-  <div class="ph-bg"><img src="{pg.b}img/{HEADIMG['home']}" alt="" width="2000" height="1111"></div>
+    s += f"""<div class="mast">
   {top(pg)}
-  <div class="wrap ph-in">
-    <blockquote class="hq"><p data-load>{e(" ".join(q_lines))}</p><footer data-load style="--d:2">{e(UI[l]['quote_by'])}</footer></blockquote>
-    <div class="facts glass" data-load style="--d:3">
-      <div><b>{len(d['team'])}</b><span>{e(h['team_n'])}</span></div>
-      <div><b>{len(OFFICES[l])}</b><span>{e(h['offices_n'])} · {e(h['offices_l'])}</span></div>
-      <div class="f-aw"><span class="aw">{awards}</span><span>{e(h['awards'])}<br>{e(h['awards_l'])}</span></div>
+  <div class="wrap mast-in">
+    <p class="mast-k" data-load><span>{e(h['offices_l'])}</span><span>{e(UI[l]['award'])} {AWARD_YEARS[0]}–{AWARD_YEARS[-1]}</span></p>
+    <p class="mast-name" aria-hidden="true" data-load style="--d:1">Zanetti</p>
+    <div class="mast-row">
+      <h1 id="h1" class="mast-h" data-load style="--d:2">{e(T(d['home_title']))}</h1>
+      <div class="mast-side" data-load style="--d:3"><p>{e(h['intro_l'])}</p><p class="acts"><a class="btn" href="{pg.href('services')}">{e(d['services_title'])}{ARR}</a><a class="btn line" href="{pg.href('team')}">{e(h['see'])}</a></p></div>
     </div>
   </div>
+  <figure class="wrap mast-plate" data-load style="--d:4">
+    <span class="mp-img"><img src="{pg.b}img/{HEADIMG['home']}" alt="" width="2000" height="1111"></span>
+    <blockquote class="mp-q"><p>{e(" ".join(q_lines))}</p><footer>{e(UI[l]['quote_by'])}</footer></blockquote>
+  </figure>
+  <div class="wrap"><dl class="ledger" data-load style="--d:5">
+    <div><dt>{e(h['team_n'])}</dt><dd>{len(d['team'])}</dd></div>
+    <div><dt>{e(h['partners_n'])}</dt><dd>{len(partners)}</dd></div>
+    <div><dt>{e(h['ex_fields_t'])}</dt><dd>{len(svc)}</dd></div>
+    <div><dt>{e(h['offices_n'])} · {e(h['offices_l'])}</dt><dd>{len(OFFICES[l])}</dd></div>
+  </dl></div>
 </div>
 <main id="main">
-<section class="sec intro mesh"><div class="wrap intro-in">
-  <div class="intro-l">
-    <h1 id="h1" class="h2" data-reveal>{e(T(d['home_title']))}</h1>
-    <p class="lead" data-reveal>{e(h['intro_l'])}</p>
-    <p class="intro-acts" data-reveal><a class="btn" href="{pg.href('services')}">{e(d['services_title'])}{ARR}</a><a class="btn line" href="{pg.href('team')}">{e(h['see'])}</a></p>
-  </div>
-  <div class="intro-art" data-reveal>
-    <div class="ia-photo"><img src="{pg.b}img/{HEADIMG['pubs']}" alt="" width="2000" height="833" loading="lazy"></div>
-    <a class="ia-badge ia-team glass" href="{pg.href('team')}"><span class="ia-faces">{intro_faces}</span><span><b>{len(partners)} {e(h['partners_n'])}</b><small>{len(d['team'])} {e(h['team_n'])}</small></span></a>
-    <a class="ia-badge ia-fields glass" href="{pg.href('services')}"><b>{len(svc)}</b><span><b>{e(h['ex_fields_t'])}</b><small>{e(UI[l]['groups'][0])} &amp; {e(UI[l]['groups'][1])}</small></span></a>
+<section class="sec art wide" aria-labelledby="a1"><div class="wrap art-in">
+  {ix(1, h['firm'])}
+  <div class="art-b">
+    <div class="widgets">{wid}</div>
+    <div class="seals" data-reveal>
+      <div class="seal-t"><small>{e(UI[l]['award_by'])} · Statista</small><b>{e(UI[l]['award'])}</b><span>{' · '.join(AWARD_YEARS)}</span></div>
+      <ul class="aw-seals">{seals}</ul>
+    </div>
   </div>
 </div></section>
-<section class="sec photo-sec" aria-labelledby="w-h"><div class="sec-bg"><img src="{pg.b}img/{HEADIMG['services']}" alt="" width="2000" height="833" loading="lazy"></div><div class="wrap">
-  <div class="aw-band glass">
-    <div class="aw-copy" data-reveal><small>{e(UI[l]['award_by'])} · Statista</small><h2 id="w-h" class="h2">{e(UI[l]['award'])}</h2><p>{' · '.join(AWARD_YEARS)}</p></div>
-    <ul class="aw-seals">{seals}</ul>
+<section class="sec art alt" aria-labelledby="a2"><div class="wrap art-in">
+  {ix(2, h['fields'], h['fields_sub'])}
+  <div class="art-b tocs">{toc}</div>
+</div></section>
+<section class="sec art" aria-labelledby="a3"><div class="wrap art-in">
+  {ix(3, h['partners'], h['partners_sub'])}
+  <div class="art-b"><ul class="partners">{pcards}</ul><p class="more" data-reveal><a class="btn line" href="{pg.href('team')}">{e(h['see'])}{ARR}</a></p></div>
+</div></section>
+<section class="sec art where" aria-labelledby="a4"><div class="wrap art-in">
+  {ix(4, h['where'])}
+  <div class="art-b">
+    <p class="lead" data-reveal>{e(h['where_sub'])} <a href="tel:{TEL}">{TEL_H}</a> · <a href="mailto:{MAIL}">{MAIL}</a></p>
+    {offices_block(pg, 'offs', True)}
   </div>
-  <div class="widgets">{wid}</div>
-</div></section>
-<section class="sec mesh" aria-labelledby="f-h"><div class="wrap">
-  <div class="sec-head"><h2 id="f-h" class="h2" data-reveal>{e(h['fields'])}</h2><p class="lead" data-reveal>{e(h['fields_sub'])}</p></div>
-  <div class="fields">{fields}</div>
-</div></section>
-<section class="sec" aria-labelledby="p-h"><div class="wrap">
-  <div class="sec-head row"><div><h2 id="p-h" class="h2" data-reveal>{e(h['partners'])}</h2><p class="lead" data-reveal>{e(h['partners_sub'])}</p></div><a class="btn line" href="{pg.href('team')}" data-reveal>{e(h['see'])}{ARR}</a></div>
-  <ul class="partners">{pcards}</ul>
-</div></section>
-<section class="sec photo-sec where" aria-labelledby="o-h"><div class="sec-bg"><img src="{pg.b}img/{HEADIMG['contact']}" alt="" width="2000" height="833" loading="lazy"></div><div class="wrap">
-  <div class="sec-head light"><h2 id="o-h" class="h2" data-reveal>{e(h['where'])}</h2><p class="lead" data-reveal>{e(h['where_sub'])} <a href="tel:{TEL}">{TEL_H}</a> · <a href="mailto:{MAIL}">{MAIL}</a></p></div>
-  {offices_block(pg, 'offs glassy', True)}
 </div></section>
 <section class="sec explore" aria-labelledby="t-h"><div class="wrap ex-in">
-  <div class="ex-list"><h2 id="t-h" class="h2" data-reveal>{e(h['explore'])}</h2><ol>{rows}</ol></div>
+  <div class="ex-list"><p class="art-n light" aria-hidden="true">§ 5</p><h2 id="t-h" class="h2" data-reveal>{e(h['explore'])}</h2><ol>{rows}</ol></div>
   <div class="ex-media" aria-hidden="true" data-reveal>{frames}</div>
 </div></section>
 </main>
@@ -460,7 +472,7 @@ def write(rel, s):
     open(p, 'w', encoding='utf-8', newline='\n').write(s)
 
 
-css = open(os.path.join(ROOT, '_src/zl4.css'), encoding='utf-8').read()
+css = open(os.path.join(ROOT, '_src/zl5.css'), encoding='utf-8').read()
 VER = __import__('hashlib').md5((css + open(os.path.join(OUT, 'assets/site.js'), encoding='utf-8').read() + open(__file__, encoding='utf-8').read()).encode()).hexdigest()[:8]
 open(os.path.join(OUT, 'assets/site.css'), 'w', encoding='utf-8', newline='\n').write(css)
 
