@@ -1,8 +1,8 @@
-"""Builds the zanettilaw.ch redesign from _data/zl.json into zanettilaw/ (DE at the root, EN in en/)."""
+"""Builds the zanettilaw.ch redesign from _data/zl.json into zanettilaw-modern/ (DE at the root, EN in en/)."""
 import json, re, html, os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(ROOT, os.environ.get('ZL_OUT', 'zanettilaw'))
+OUT = os.path.join(ROOT, os.environ.get('ZL_OUT', 'zanettilaw-modern'))
 D = json.load(open(os.path.join(ROOT, '_data/zl.json'), encoding='utf-8'))
 
 KEYS = ['services', 'notary', 'team', 'pubs', 'contact', 'members']
@@ -147,7 +147,6 @@ def top(pg):
 HEROVID = {'1_zanetti_home_2x-2.jpg': 'home', '1198_shutterstock_364368866.jpg': 'home', '1028_zanetti_dienstleistungen_2x_neu.jpg': 'services',
            '1029_zanetti_team_2x-2.jpg': 'team', '1030_zanetti_publikationen_2x.jpg': 'pubs', '1032_zanetti_kontakt_2x-1.jpg': 'contact',
            '1033_zanetti_mitgliedschaften_2x.jpg': 'members'}
-VIDLBL = {'de': ('Video anhalten', 'Video abspielen'), 'en': ('Pause video', 'Play video')}
 
 
 def hero_video(pg, img):
@@ -155,11 +154,8 @@ def hero_video(pg, img):
     name = HEROVID.get(img)
     if not os.environ.get('ZL_VIDEO') or not name or not os.path.exists(os.path.join(OUT, 'video', name + '.mp4')):
         return ''
-    pause, play = VIDLBL[pg.l]
-    return (f'<video class="hv" muted loop playsinline preload="none" poster="{pg.b}img/{img}" aria-hidden="true" tabindex="-1">'
-            f'<source src="{pg.b}video/{name}.mp4" type="video/mp4"></video>'
-            f'<button class="hv-btn" type="button" aria-label="{pause}" data-pause="{pause}" data-play="{play}" hidden>'
-            '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5.5v13l11-6.5z"/></svg></button>')
+    return (f'<video class="hv" autoplay muted loop playsinline preload="auto" poster="{pg.b}img/{img}" aria-hidden="true" tabindex="-1">'
+            f'<source src="{pg.b}video/{name}.mp4" type="video/mp4"></video>')
 
 
 def page_head(pg, title, lead='', img=None, alt=''):
