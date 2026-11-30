@@ -2,7 +2,7 @@
 import json, re, html, os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(ROOT, 'zanettilaw')
+OUT = os.path.join(ROOT, os.environ.get('ZL_OUT', 'zanettilaw'))
 D = json.load(open(os.path.join(ROOT, '_data/zl.json'), encoding='utf-8'))
 
 KEYS = ['services', 'notary', 'team', 'pubs', 'contact', 'members']
@@ -150,12 +150,16 @@ def page_head(pg, title, lead='', img=None, alt=''):
     k = f'<span>{n:02d}</span>' if n else ''
     return f'''<div class="ph">
   {top(pg)}
-  <div class="wrap ph-in">
-    <p class="ph-k" data-load>{k}{e(UI[pg.l]['name'])}</p>
-    <h1 id="h1" class="h1" data-load style="--d:1">{e(title)}</h1>
-    {f'<p class="ph-lead" data-load style="--d:2">{e(lead)}</p>' if lead else ''}
+  <div class="wrap">
+    <div class="ph-card" data-load>
+      <img src="{pg.b}img/{img or HEADIMG['home']}" alt="{e(alt)}" width="2000" height="833">
+      <div class="ph-in">
+        <p class="ph-k">{k}{e(UI[pg.l]['name'])}</p>
+        <h1 id="h1" class="h1">{e(title)}</h1>
+        {f'<p class="ph-lead">{e(lead)}</p>' if lead else ''}
+      </div>
+    </div>
   </div>
-  <figure class="wrap ph-fig" data-load style="--d:3"><span><img src="{pg.b}img/{img or HEADIMG['home']}" alt="{e(alt)}" width="2000" height="833"></span></figure>
 </div>
 '''
 
@@ -183,7 +187,6 @@ def footer(pg):
     other = 'en' if l == 'de' else 'de'
     return f"""<footer class="foot">
   <div class="wrap">
-    <p class="foot-name" aria-hidden="true">Zanetti</p>
     <div class="foot-grid">
       {offs}
       <div class="f-off"><h3>{e(X[l]['links'])}</h3><p><a href="{pg.href('imprint')}">{e(UI[l]['imprint'])}</a><br><a href="{pg.href('privacy')}">{e(UI[l]['privacy'])}</a><br><a href="{pg.href(pg.key, other)}" lang="{other}" hreflang="{other}">{'English' if l == 'de' else 'Deutsch'}</a></p></div>
@@ -294,24 +297,28 @@ def page_home(l):
     s += '<body class="home">\n'
     s += f"""<div class="mast">
   {top(pg)}
-  <div class="wrap mast-in">
-    <p class="mast-k" data-load><span>{e(h['offices_l'])}</span><span>{e(UI[l]['award'])} {AWARD_YEARS[0]}–{AWARD_YEARS[-1]}</span></p>
-    <p class="mast-name" aria-hidden="true" data-load style="--d:1">Zanetti</p>
-    <div class="mast-row">
-      <h1 id="h1" class="mast-h" data-load style="--d:2">{e(T(d['home_title']))}</h1>
-      <div class="mast-side" data-load style="--d:3"><p>{e(h['intro_l'])}</p><p class="acts"><a class="btn" href="{pg.href('services')}">{e(d['services_title'])}{ARR}</a><a class="btn line" href="{pg.href('team')}">{e(h['see'])}</a></p></div>
+  <div class="wrap">
+    <div class="mast-card" data-load>
+      <img class="mc-img" src="{pg.b}img/{HEADIMG['home']}" alt="" width="2000" height="1111">
+      <div class="mc-in">
+        <p class="mast-k"><span>{e(h['offices_l'])}</span><span>{e(UI[l]['award'])} {AWARD_YEARS[0]}–{AWARD_YEARS[-1]}</span></p>
+        <div class="mc-row">
+          <div class="mc-main">
+            <h1 id="h1" class="mast-h">{e(T(d['home_title']))}</h1>
+            <p class="mc-l">{e(h['intro_l'])}</p>
+            <p class="acts"><a class="btn white" href="{pg.href('services')}">{e(d['services_title'])}{ARR}</a><a class="btn ghost" href="{pg.href('team')}">{e(h['see'])}</a></p>
+          </div>
+          <blockquote class="mp-q"><p>{e(" ".join(q_lines))}</p><footer>{e(UI[l]['quote_by'])}</footer></blockquote>
+        </div>
+      </div>
     </div>
+    <dl class="ledger" data-load style="--d:2">
+      <div><dt>{e(h['team_n'])}</dt><dd>{len(d['team'])}</dd></div>
+      <div><dt>{e(h['partners_n'])}</dt><dd>{len(partners)}</dd></div>
+      <div><dt>{e(h['ex_fields_t'])}</dt><dd>{len(svc)}</dd></div>
+      <div><dt>{e(h['offices_n'])} · {e(h['offices_l'])}</dt><dd>{len(OFFICES[l])}</dd></div>
+    </dl>
   </div>
-  <figure class="wrap mast-plate" data-load style="--d:4">
-    <span class="mp-img"><img src="{pg.b}img/{HEADIMG['home']}" alt="" width="2000" height="1111"></span>
-    <blockquote class="mp-q"><p>{e(" ".join(q_lines))}</p><footer>{e(UI[l]['quote_by'])}</footer></blockquote>
-  </figure>
-  <div class="wrap"><dl class="ledger" data-load style="--d:5">
-    <div><dt>{e(h['team_n'])}</dt><dd>{len(d['team'])}</dd></div>
-    <div><dt>{e(h['partners_n'])}</dt><dd>{len(partners)}</dd></div>
-    <div><dt>{e(h['ex_fields_t'])}</dt><dd>{len(svc)}</dd></div>
-    <div><dt>{e(h['offices_n'])} · {e(h['offices_l'])}</dt><dd>{len(OFFICES[l])}</dd></div>
-  </dl></div>
 </div>
 <main id="main">
 <section class="sec art wide" aria-labelledby="a1"><div class="wrap art-in">
@@ -560,7 +567,7 @@ def write(rel, s):
     open(p, 'w', encoding='utf-8', newline='\n').write(s)
 
 
-css = open(os.path.join(ROOT, '_src/zl6.css'), encoding='utf-8').read()
+css = open(os.path.join(ROOT, '_src/' + os.environ.get('ZL_CSS', 'zl6.css')), encoding='utf-8').read()
 VER = __import__('hashlib').md5((css + open(os.path.join(OUT, 'assets/site.js'), encoding='utf-8').read() + open(__file__, encoding='utf-8').read()).encode()).hexdigest()[:8]
 open(os.path.join(OUT, 'assets/site.css'), 'w', encoding='utf-8', newline='\n').write(css)
 
