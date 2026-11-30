@@ -47,8 +47,8 @@
 
   // services on phones: each area opens in full on demand
   document.querySelectorAll('.svc-more').forEach(function (b) {
-    var lbl = b.textContent, svc = b.closest('.svc');
-    var set = function (o) { svc.classList.toggle('open', o); b.setAttribute('aria-expanded', o); b.textContent = o ? b.dataset.less : lbl; };
+    var lt = b.querySelector('.lbl') || b, lbl = lt.textContent, svc = b.closest('.svc');
+    var set = function (o) { svc.classList.toggle('open', o); b.setAttribute('aria-expanded', o); lt.textContent = o ? b.dataset.less : lbl; };
     b.addEventListener('click', function () {
       var o = !svc.classList.contains('open'); set(o);
       if (!o && svc.getBoundingClientRect().top < 0) svc.scrollIntoView({ block: 'start' });
@@ -68,5 +68,16 @@
       var body = v('message') + '\n\n' + v('name') + (v('phone') ? '\n' + v('phone') : '') + (v('email') ? '\n' + v('email') : '');
       location.href = 'mailto:' + f.dataset.mailto + '?subject=' + encodeURIComponent(v('name') ? 'Anfrage / Request – ' + v('name') : 'Anfrage / Request') + '&body=' + encodeURIComponent(body);
     });
+  });
+})();
+
+// senior-frontend: Escape closes the phone menu and returns focus to its button
+(function () {
+  var mb = document.querySelector('.menu-btn');
+  if (!mb) return;
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && document.body.classList.contains('menu-open')) {
+      document.body.classList.remove('menu-open'); mb.setAttribute('aria-expanded', 'false'); mb.focus();
+    }
   });
 })();
