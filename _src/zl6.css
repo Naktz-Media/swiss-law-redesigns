@@ -664,3 +664,19 @@ body { background: var(--paper); }
 /* no numbering: list rows and headings without the counters */
 .toc a { grid-template-columns: minmax(0, 1fr) auto auto; }
 .ex-list a { grid-template-columns: minmax(0, 1fr) auto auto; }
+
+/* hero films (zanettilaw-modern): the photo stays underneath until the video plays */
+.mast-card > .hv, .ph-card > .hv { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s var(--ease); }
+.mc-img + .hv { object-position: 50% 42%; }
+.mast-card > .hv.on, .ph-card > .hv.on { opacity: 1; }
+.hv-btn { position: absolute; top: clamp(16px, 2.2vw, 30px); right: clamp(16px, 2.2vw, 30px); z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(12, 15, 20, .45); color: #fff; cursor: pointer; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background-color .2s; }
+.hv-btn:hover { background: rgba(12, 15, 20, .7); }
+.hv-btn[hidden] { display: none; }
+.hv-btn svg { width: 18px; height: 18px; fill: currentColor; }
+.hv-btn .i-play, .hv-btn.paused .i-pause { display: none; }
+.hv-btn.paused .i-play { display: inline; }
+.mast-card:has(.hv-btn:not([hidden])) .mast-k { padding-right: 58px; }
+
+/* readability */
+.widget { font-size: 1.04rem; line-height: 1.6; }
+.ex-list a { color: rgba(243, 243, 240, .74); }

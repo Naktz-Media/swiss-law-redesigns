@@ -18,6 +18,20 @@
     els.forEach(function (el) { io.observe(el); });
   } else els.forEach(function (el) { el.classList.add('in'); });
 
+  // hero films: play when on screen; reduced motion or data saver keeps the photo until the visitor presses play
+  var still = (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || (navigator.connection && navigator.connection.saveData);
+  document.querySelectorAll('video.hv').forEach(function (v) {
+    var b = v.parentNode.querySelector('.hv-btn'), held = !!still;
+    var mark = function () { if (b) { b.classList.toggle('paused', v.paused); b.setAttribute('aria-label', v.paused ? b.dataset.play : b.dataset.pause); } };
+    var go = function () { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    v.addEventListener('playing', function () { v.classList.add('on'); mark(); });
+    v.addEventListener('pause', mark);
+    if (b) { b.hidden = false; mark(); b.addEventListener('click', function () { if (v.paused) { held = false; go(); } else { held = true; v.pause(); } }); }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { if (!held) go(); } else if (!v.paused) v.pause(); }); }).observe(v);
+    } else if (!held) go();
+  });
+
   // people rail
   var rail = document.getElementById('rail');
   document.querySelectorAll('[data-rail]').forEach(function (b) {

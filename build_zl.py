@@ -144,6 +144,24 @@ def top(pg):
 </header>'''
 
 
+HEROVID = {'1_zanetti_home_2x-2.jpg': 'home', '1198_shutterstock_364368866.jpg': 'home', '1028_zanetti_dienstleistungen_2x_neu.jpg': 'services',
+           '1029_zanetti_team_2x-2.jpg': 'team', '1030_zanetti_publikationen_2x.jpg': 'pubs', '1032_zanetti_kontakt_2x-1.jpg': 'contact',
+           '1033_zanetti_mitgliedschaften_2x.jpg': 'members'}
+VIDLBL = {'de': ('Video anhalten', 'Video abspielen'), 'en': ('Pause video', 'Play video')}
+
+
+def hero_video(pg, img):
+    """A muted, looping film of the hero photo (ZL_VIDEO=1 builds only); the photo stays underneath as poster and fallback."""
+    name = HEROVID.get(img)
+    if not os.environ.get('ZL_VIDEO') or not name or not os.path.exists(os.path.join(OUT, 'video', name + '.mp4')):
+        return ''
+    pause, play = VIDLBL[pg.l]
+    return (f'<video class="hv" muted loop playsinline preload="none" poster="{pg.b}img/{img}" aria-hidden="true" tabindex="-1">'
+            f'<source src="{pg.b}video/{name}.mp4" type="video/mp4"></video>'
+            f'<button class="hv-btn" type="button" aria-label="{pause}" data-pause="{pause}" data-play="{play}" hidden>'
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5.5v13l11-6.5z"/></svg></button>')
+
+
 def page_head(pg, title, lead='', img=None, alt=''):
     title = title.replace('Gesellschaftsgründungen', 'Gesellschafts­gründungen')
     n = (KEYS.index(pg.key) + 1) if pg.key in KEYS else 0
@@ -152,7 +170,7 @@ def page_head(pg, title, lead='', img=None, alt=''):
   {top(pg)}
   <div class="wrap">
     <div class="ph-card" data-load>
-      <img src="{pg.b}img/{img or HEADIMG['home']}" alt="{e(alt)}" width="2000" height="833">
+      <img src="{pg.b}img/{img or HEADIMG['home']}" alt="{e(alt)}" width="2000" height="833">{hero_video(pg, img or HEADIMG['home'])}
       <div class="ph-in">
         <p class="ph-k">{k}{e(UI[pg.l]['name'])}</p>
         <h1 id="h1" class="h1">{e(title)}</h1>
@@ -299,7 +317,7 @@ def page_home(l):
   {top(pg)}
   <div class="wrap">
     <div class="mast-card" data-load>
-      <img class="mc-img" src="{pg.b}img/{HEADIMG['home']}" alt="" width="2000" height="1111">
+      <img class="mc-img" src="{pg.b}img/{HEADIMG['home']}" alt="" width="2000" height="1111">{hero_video(pg, HEADIMG['home'])}
       <div class="mc-in">
         <p class="mast-k"><span>{e(h['offices_l'])}</span><span>{e(UI[l]['award'])} {AWARD_YEARS[0]}–{AWARD_YEARS[-1]}</span></p>
         <div class="mc-row">
