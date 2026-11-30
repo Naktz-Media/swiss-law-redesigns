@@ -147,7 +147,7 @@ def top(pg):
 def page_head(pg, title, lead='', img=None, alt=''):
     title = title.replace('Gesellschaftsgründungen', 'Gesellschafts­gründungen')
     n = (KEYS.index(pg.key) + 1) if pg.key in KEYS else 0
-    k = f'<span>{n:02d}</span>' if n else ''
+    k = ''
     return f'''<div class="ph">
   {top(pg)}
   <div class="wrap">
@@ -266,7 +266,7 @@ def page_home(l):
     svc = services_list(l)
     awards = ''.join(f'<img src="{pg.b}img/{f}" alt="{e(UI[l]["award"])} {y}" width="64" height="64">' for f, y in AWARDS)
     roman = ['I', 'II', 'III', 'IV']
-    wid = ''.join(f'<article class="widget" data-reveal><span class="w-n">{j + 1:02d}</span><h3 class="h3">{e(x["title"].rstrip(":"))}</h3>' + ''.join(f'<p>{e(t)}</p>' for t in ps) + '</article>' for j, (x, ps) in enumerate(zip(w, paras)))
+    wid = ''.join(f'<article class="widget" data-reveal><h3 class="h3">{e(x["title"].rstrip(":"))}</h3>' + ''.join(f'<p>{e(t)}</p>' for t in ps) + '</article>' for j, (x, ps) in enumerate(zip(w, paras)))
     seals = ''.join(f'<li data-reveal><img src="{pg.b}img/{f}" alt="{e(UI[l]["award"])} {y} – {UI[l]["award_by"]}" width="900" height="900" loading="lazy"><span>{y}</span></li>' for f, y in AWARDS)
     art = 0
     toc = ''
@@ -274,13 +274,13 @@ def page_home(l):
         rows_ = ''
         for x in [x for x in svc if x['group'] == gk]:
             art += 1
-            rows_ += (f'<li><a href="{pg.href("services")}#{x["uid"]}"{" lang=\"de\"" if x["de_only"] else ""}><span class="tc-n">{art:02d}</span>'
+            rows_ += (f'<li><a href="{pg.href("services")}#{x["uid"]}"{" lang=\"de\"" if x["de_only"] else ""}>'
                       f'<span class="tc-t"><b>{e(x["title"])}</b><small>{e(excerpt(x["html"]))}</small></span><img src="{pg.b}img/{x["icon"]}" alt="" width="40" height="40">{ARR}</a></li>')
         toc += f'<div class="toc-g" data-reveal><h3 class="toc-h">{e(g)}</h3><ol class="toc">{rows_}</ol></div>'
     partners = [(i, m) for i, m in enumerate(d['team']) if 'Partner' in ' '.join(roles(m))]
     intro_faces = ''.join(f'<img src="{pg.b}img/{team_img(m)}" alt="" width="800" height="660" loading="lazy">' for i, m in partners)
     pcards = ''.join(f'<li data-reveal>{person_card(pg, m, i, True)}</li>' for i, m in partners)
-    ix = lambda n_, t_, sub='': f'<header class="art-k"><span class="art-n" aria-hidden="true">{n_:02d}</span><h2 class="h2" id="a{n_}" data-reveal>{e(t_)}</h2>{f"<p class=lead data-reveal>{e(sub)}</p>" if sub else ""}</header>'
+    ix = lambda n_, t_, sub='': f'<header class="art-k"><h2 class="h2" id="a{n_}" data-reveal>{e(t_)}</h2>{f"<p class=lead data-reveal>{e(sub)}</p>" if sub else ""}</header>'
     heads = lambda k: [T(x) for x in re.findall(r'<h2>(.*?)</h2>', d[k], re.S)]
     desc = {
         'services': f"{len(svc)} {h['ex_fields']} · {UI[l]['groups'][0]} & {UI[l]['groups'][1]}",
@@ -290,7 +290,7 @@ def page_home(l):
         'contact': f"{h['offices_l']} · {TEL_H}",
         'members': heads('members')[0],
     }
-    rows = ''.join(f'<li><a href="{pg.href(k)}" data-ex="{j}"{" class=\"on\"" if j == 0 else ""}><span class="ex-n">{j + 1:02d}</span><span class="ex-t"><b>{e(n[k])}</b><small>{e(desc[k])}</small></span>'
+    rows = ''.join(f'<li><a href="{pg.href(k)}" data-ex="{j}"{" class=\"on\"" if j == 0 else ""}><span class="ex-t"><b>{e(n[k])}</b><small>{e(desc[k])}</small></span>'
                    f'<img class="ex-thumb" src="{pg.b}img/{im}" alt="" width="2000" height="833" loading="lazy">{ARR}</a></li>' for j, (k, im) in enumerate(pages))
     frames = ''.join(f'<img src="{pg.b}img/{im}" alt="" width="2000" height="833" loading="lazy" data-ex="{j}"{" class=\"on\"" if j == 0 else ""}>' for j, (k, im) in enumerate(pages))
     s = head(pg, f"{UI[l]['name']} – Zug · Zürich · Schwyz", T(d['home_title']))
@@ -347,7 +347,7 @@ def page_home(l):
   </div>
 </div></section>
 <section class="sec explore" aria-labelledby="t-h"><div class="wrap ex-in">
-  <div class="ex-list"><p class="art-n light" aria-hidden="true">05</p><h2 id="t-h" class="h2" data-reveal>{e(h['explore'])}</h2><ol>{rows}</ol></div>
+  <div class="ex-list"><h2 id="t-h" class="h2" data-reveal>{e(h['explore'])}</h2><ol>{rows}</ol></div>
   <div class="ex-media" aria-hidden="true" data-reveal>{frames}</div>
 </div></section>
 </main>
@@ -512,7 +512,7 @@ def page_team(l):
 '''
     s = head(pg, f"{d['nav'][2]} · {UI[l]['name']}", d['team_title'])
     s += '<body class="team-page">\n' + page_head(pg, d['team_title'], UI[l]['team_hint'], HEADIMG['team'])
-    body = ''.join(f'<section class="tg" aria-labelledby="tg{j}"><h2 id="tg{j}" class="tg-h" data-reveal>{e(t)}<span>{c.count("<li class=")}</span></h2><ul class="members">{c}</ul></section>' for j, (t, c) in enumerate(groups.items()) if c)
+    body = ''.join(f'<section class="tg" aria-labelledby="tg{j}"><h2 id="tg{j}" class="tg-h" data-reveal>{e(t)}</h2><ul class="members">{c}</ul></section>' for j, (t, c) in enumerate(groups.items()) if c)
     s += f'<main id="main">\n<section class="sec tint team-sec"><div class="wrap">{body}</div></section>\n{dialogs}'
     s += '</main>\n' + footer(pg)
     return s

@@ -660,3 +660,7 @@ body { background: var(--paper); }
   .ph-card .h1 { font-size: clamp(2.2rem, 10vw, 3rem); }
   .ph-card .ph-in { padding: 22px 18px 26px; }
 }
+
+/* no numbering: list rows and headings without the counters */
+.toc a { grid-template-columns: minmax(0, 1fr) auto auto; }
+.ex-list a { grid-template-columns: minmax(0, 1fr) auto auto; }
