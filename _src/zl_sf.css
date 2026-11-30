@@ -368,3 +368,4 @@ button { font: inherit; color: inherit; }
 @media (max-width: 640px) {
   .hero-h { font-size: 1.85rem; }
 }
+.logo { display: flex; align-items: center; min-height: 44px; }
