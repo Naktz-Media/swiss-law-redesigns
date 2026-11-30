@@ -472,7 +472,7 @@ def write(rel, s):
     open(p, 'w', encoding='utf-8', newline='\n').write(s)
 
 
-css = open(os.path.join(ROOT, '_src/zl6.css'), encoding='utf-8').read()
+css = open(os.path.join(ROOT, '_src/' + os.environ.get('ZL_CSS', 'zl6.css')), encoding='utf-8').read()
 VER = __import__('hashlib').md5((css + open(os.path.join(OUT, 'assets/site.js'), encoding='utf-8').read() + open(__file__, encoding='utf-8').read()).encode()).hexdigest()[:8]
 open(os.path.join(OUT, 'assets/site.css'), 'w', encoding='utf-8', newline='\n').write(css)
 

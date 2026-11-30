@@ -2,7 +2,7 @@
 import json, re, html, os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(ROOT, 'zanettilaw')
+OUT = os.path.join(ROOT, os.environ.get('ZL_OUT', 'zanettilaw'))
 D = json.load(open(os.path.join(ROOT, '_data/zl.json'), encoding='utf-8'))
 
 KEYS = ['services', 'notary', 'team', 'pubs', 'contact', 'members']
