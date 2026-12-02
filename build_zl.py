@@ -207,7 +207,7 @@ def footer(pg):
       {offs}
       <div class="f-off"><h3>{e(X[l]['links'])}</h3><p><a href="{pg.href('imprint')}">{e(UI[l]['imprint'])}</a><br><a href="{pg.href('privacy')}">{e(UI[l]['privacy'])}</a><br><a href="{pg.href(pg.key, other)}" lang="{other}" hreflang="{other}">{'English' if l == 'de' else 'Deutsch'}</a></p></div>
     </div>
-    <div class="foot-legal"><img src="{pg.b}img/logo-white.svg" alt="{e(UI[l]['name'])}" width="160" height="34" class="foot-logo"><p>©2026 Zanetti Rechtsanwälte</p><a class="made" href="https://naktz.com/" rel="noopener"><span>{MADE_BY[l]}</span><img src="{pg.b}img/naktz-logo.png" alt="Naktz Media" width="105" height="30"></a></div>
+    <div class="foot-legal"><img src="{pg.b}img/logo-white.svg" alt="{e(UI[l]['name'])}" width="160" height="34" class="foot-logo"><p>©2026 Zanetti Rechtsanwälte</p><a class="made" href="https://naktz.com/" rel="noopener"><span>{MADE_BY[l]}</span><b>Naktz</b></a></div>
     {credits_html(pg)}
   </div>
 </footer>
