@@ -334,10 +334,6 @@ def page_home(l):
   {ix(1, h['firm'])}
   <div class="art-b">
     <div class="widgets">{wid}</div>
-    <div class="seals" data-reveal>
-      <div class="seal-t"><small>{e(UI[l]['award_by'])} · Statista</small><b>{e(UI[l]['award'])}</b><span>{' · '.join(AWARD_YEARS)}</span></div>
-      <ul class="aw-seals">{seals}</ul>
-    </div>
   </div>
 </div></section>
 <section class="sec art alt" aria-labelledby="a2"><div class="wrap art-in">
@@ -348,9 +344,11 @@ def page_home(l):
   {ix(3, h['partners'], h['partners_sub'])}
   <div class="art-b"><ul class="partners">{pcards}</ul><p class="more" data-reveal><a class="btn line" href="{pg.href('team')}">{e(h['see'])}{ARR}</a></p></div>
 </div></section>
-<section class="sec explore" aria-labelledby="t-h"><div class="wrap ex-in">
-  <div class="ex-list"><h2 id="t-h" class="h2" data-reveal>{e(h['explore'])}</h2><ol>{rows}</ol></div>
-  <div class="ex-media" aria-hidden="true" data-reveal>{frames}</div>
+<section class="sec aw-sec" aria-label="{e(UI[l]['award'])}"><div class="wrap">
+    <div class="seals" data-reveal>
+      <div class="seal-t"><small>{e(UI[l]['award_by'])} · Statista</small><b>{e(UI[l]['award'])}</b><span>{' · '.join(AWARD_YEARS)}</span></div>
+      <ul class="aw-seals">{seals}</ul>
+    </div>
 </div></section>
 </main>
 """

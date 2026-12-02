@@ -104,7 +104,7 @@ button { font: inherit; color: inherit; }
 .ledger dt { font-size: .9rem; color: var(--ink-2); }
 
 /* numbered sections: the § in the margin, the matter beside it */
-.sec { padding: clamp(72px, 9vw, 128px) 0; }
+.sec { padding: clamp(36px, 4.5vw, 64px) 0; }
 .art + .art { border-top: 1px solid var(--rule); }
 .alt { background: var(--paper); }
 .art-in { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 2.6fr); gap: clamp(28px, 5vw, 88px); align-items: start; }
@@ -400,7 +400,7 @@ button { font: inherit; color: inherit; }
 @media (max-width: 640px) {
   :root { --bar: 70px; }
   body { font-size: 16px; }
-  .sec { padding: 56px 0; }
+  .sec { padding: 28px 0; }
   .ph-in { padding-top: 36px; }
   .ph .h1 { font-size: clamp(2.6rem, 12vw, 3.6rem); max-width: none; }
   .ph-fig { padding: 0; }
@@ -499,7 +499,7 @@ body { background: var(--paper); }
 .w-n { font-size: 1rem; font-weight: 600; color: var(--accent); }
 .widget .h3, .nb .h3, .db .h3, .assoc b, .off h3, .tc-t b, .ix-t b, .pc-name, .member .h3 { letter-spacing: -.03em; }
 .widget .h3 { font-size: 1.5rem; }
-.seals { border-radius: 28px; background: var(--dark); }
+.seals { border-radius: 28px; background: #fff; color: var(--ink); }
 .aw-seals img { border-color: #fff; }
 
 /* index rows */
@@ -682,3 +682,10 @@ body { background: var(--paper); }
 .mast .mast-q .mast-h { max-width: 30ch; font-size: clamp(1.8rem, 3.2vw, 3.1rem); line-height: 1.1; letter-spacing: -.035em; }
 .mast-q .mc-l { font-size: 1rem; color: rgba(255, 255, 255, .72); }
 @media (max-width: 640px) { .mast .mast-q .mast-h { font-size: 1.6rem; } }
+
+/* award banner: own section at the end of the homepage, white card (owner request 2026-12-02) */
+.aw-sec .seals { margin-top: 0; }
+.seals .seal-t small { color: var(--ink-2); }
+.seals .seal-t span { color: var(--ink-2); }
+.seals .aw-seals span { color: var(--ink); }
+.seals .aw-seals img { border-color: var(--paper); }
