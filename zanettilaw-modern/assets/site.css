@@ -731,3 +731,6 @@ body { font-weight: 300; }
 
 /* homepage partners: own band so it stands apart from the sections around it (owner request 2026-12-02) */
 .partners-sec { background: #fff; }
+
+/* footer: square top corners (owner request 2026-12-02) */
+.foot { border-radius: 0 !important; }
