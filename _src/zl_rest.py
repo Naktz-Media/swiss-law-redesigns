@@ -252,7 +252,7 @@ def page_home(l):
   {ix(2, h['fields'], h['fields_sub'])}
   <div class="art-b tocs">{toc}</div>
 </div></section>
-<section class="sec art" aria-labelledby="a3"><div class="wrap art-in">
+<section class="sec art partners-sec" aria-labelledby="a3"><div class="wrap art-in">
   {ix(3, h['partners'], h['partners_sub'])}
   <div class="art-b"><ul class="partners">{pcards}</ul><p class="more" data-reveal><a class="btn line" href="{pg.href('team')}">{e(h['see'])}{ARR}</a></p></div>
 </div></section>

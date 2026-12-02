@@ -728,3 +728,6 @@ body { font-weight: 300; }
 
 /* footer: all text pure white (owner request 2026-12-02) */
 .foot, .foot * { color: #fff !important; }
+
+/* homepage partners: own band so it stands apart from the sections around it (owner request 2026-12-02) */
+.partners-sec { background: #fff; }
