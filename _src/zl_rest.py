@@ -233,18 +233,12 @@ def page_home(l):
         <div class="mc-row">
           <div class="mc-main">
             <h1 id="h1" class="vh">{e(T(d['home_title']))}</h1>
-            <blockquote class="mast-q"><p class="mast-h">{e(" ".join(q_lines))}</p><footer class="mc-l">{e(UI[l]['quote_by'])}</footer></blockquote>
+            <blockquote class="mast-q"><p class="mast-h">{e(" ".join(q_lines).strip("«»“”\"„ "))}</p><footer class="mc-l">{e(UI[l]['quote_by'])}</footer></blockquote>
             <p class="acts"><a class="btn white" href="{pg.href('services')}">{e(d['services_title'])}{ARR}</a><a class="btn ghost" href="{pg.href('team')}">{e(h['see'])}</a></p>
           </div>
         </div>
       </div>
     </div>
-    <dl class="ledger" data-load style="--d:2">
-      <div><dt>{e(h['team_n'])}</dt><dd>{len(d['team'])}</dd></div>
-      <div><dt>{e(h['partners_n'])}</dt><dd>{len(partners)}</dd></div>
-      <div><dt>{e(h['ex_fields_t'])}</dt><dd>{len(svc)}</dd></div>
-      <div><dt>{e(h['offices_n'])} · {e(h['offices_l'])}</dt><dd>{len(OFFICES[l])}</dd></div>
-    </dl>
   </div>
 </div>
 <main id="main">
@@ -265,13 +259,6 @@ def page_home(l):
 <section class="sec art" aria-labelledby="a3"><div class="wrap art-in">
   {ix(3, h['partners'], h['partners_sub'])}
   <div class="art-b"><ul class="partners">{pcards}</ul><p class="more" data-reveal><a class="btn line" href="{pg.href('team')}">{e(h['see'])}{ARR}</a></p></div>
-</div></section>
-<section class="sec art where" aria-labelledby="a4"><div class="wrap art-in">
-  {ix(4, h['where'])}
-  <div class="art-b">
-    <p class="lead" data-reveal>{e(h['where_sub'])} <a href="tel:{TEL}">{TEL_H}</a> · <a href="mailto:{MAIL}">{MAIL}</a></p>
-    {offices_block(pg, 'offs', True)}
-  </div>
 </div></section>
 <section class="sec explore" aria-labelledby="t-h"><div class="wrap ex-in">
   <div class="ex-list"><h2 id="t-h" class="h2" data-reveal>{e(h['explore'])}</h2><ol>{rows}</ol></div>
