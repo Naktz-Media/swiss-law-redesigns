@@ -31,7 +31,9 @@ def head(pg, title, desc):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc[:300])}">
 {alt}
-<link rel="icon" href="{pg.b}assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" href="{pg.b}assets/favicon-32x32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="{pg.b}assets/favicon-196x196.png" sizes="196x196">
+<link rel="apple-touch-icon" href="{pg.b}assets/apple-touch-icon-152x152.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
@@ -230,11 +232,10 @@ def page_home(l):
         <p class="mast-k"><span>{e(h['offices_l'])}</span><span>{e(UI[l]['award'])} {AWARD_YEARS[0]}–{AWARD_YEARS[-1]}</span></p>
         <div class="mc-row">
           <div class="mc-main">
-            <h1 id="h1" class="mast-h">{e(T(d['home_title']))}</h1>
-            <p class="mc-l">{e(h['intro_l'])}</p>
+            <h1 id="h1" class="vh">{e(T(d['home_title']))}</h1>
+            <blockquote class="mast-q"><p class="mast-h">{e(" ".join(q_lines))}</p><footer class="mc-l">{e(UI[l]['quote_by'])}</footer></blockquote>
             <p class="acts"><a class="btn white" href="{pg.href('services')}">{e(d['services_title'])}{ARR}</a><a class="btn ghost" href="{pg.href('team')}">{e(h['see'])}</a></p>
           </div>
-          <blockquote class="mp-q"><p>{e(" ".join(q_lines))}</p><footer>{e(UI[l]['quote_by'])}</footer></blockquote>
         </div>
       </div>
     </div>
