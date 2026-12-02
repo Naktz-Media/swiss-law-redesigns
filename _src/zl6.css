@@ -722,3 +722,6 @@ body { background: var(--paper); }
 .widget .h3,
 .h1 { font-weight: 400 !important; letter-spacing: -.005em !important; }
 body { font-weight: 300; }
+
+/* logo tiles: white under the logos (owner request 2026-12-02) */
+.lna-tile, .as-logo { background: #fff !important; }
