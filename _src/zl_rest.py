@@ -36,7 +36,7 @@ def head(pg, title, desc):
 <link rel="apple-touch-icon" href="{pg.b}assets/apple-touch-icon-152x152.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600&family=Gilda+Display&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{pg.b}assets/site.css?v={VER}">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -119,7 +119,7 @@ def footer(pg):
       {offs}
       <div class="f-off"><h3>{e(X[l]['links'])}</h3><p><a href="{pg.href('imprint')}">{e(UI[l]['imprint'])}</a><br><a href="{pg.href('privacy')}">{e(UI[l]['privacy'])}</a><br><a href="{pg.href(pg.key, other)}" lang="{other}" hreflang="{other}">{'English' if l == 'de' else 'Deutsch'}</a></p></div>
     </div>
-    <div class="foot-legal"><img src="{pg.b}img/logo-white.svg" alt="{e(UI[l]['name'])}" width="160" height="34" class="foot-logo"><p>©2026 Zanetti Rechtsanwälte</p><a class="made" href="https://naktz.com/" rel="noopener"><span>{MADE_BY[l]}</span><b>Naktz</b></a></div>
+    <div class="foot-legal"><img src="{pg.b}img/logo-white.svg" alt="{e(UI[l]['name'])}" width="160" height="34" class="foot-logo"><p>©2026 Zanetti Rechtsanwälte AG</p><a class="made" href="https://naktz.com/" rel="noopener"><span>{MADE_BY[l]}</span><b>Naktz</b></a></div>
     {credits_html(pg)}
   </div>
 </footer>
@@ -452,7 +452,7 @@ def page_contact(l):
     heads, body = section_parts(d['contact'])
     intro = T(re.search(r'<p>(.*?)</p>', body, re.S).group(1))
     notes = re.findall(r'<p>\((.*?)\)</p>', body, re.S)
-    note = f'({T(notes[0])})' if notes else ''
+    note = ''  # owner request 2026-12-02: no '(oder über die E-Mailadresse der Mitarbeitenden)'
     s = head(pg, f"{d['nav'][4]} · {UI[l]['name']}", intro)
     s += '<body class="has-over">\n' + page_head(pg, heads[0] if heads else d['nav'][4], intro, HEADIMG['contact'])
     s += f'''<main id="main">
@@ -462,7 +462,6 @@ def page_contact(l):
     <a href="mailto:{MAIL}" data-reveal><span>{e(X[l]['mail'])}</span><b>{MAIL}</b></a>
     <div data-reveal><span>{e(X[l]['fax'])}</span><b>{FAX_H}</b></div>
   </div>
-  <p class="note">{e(note)}</p>
 </div></section>
 <section class="sec tint"><div class="wrap contact-grid">
   <div>{offices_block(pg, 'offs stack', True)}</div>

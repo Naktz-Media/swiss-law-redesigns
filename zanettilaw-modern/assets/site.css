@@ -13,8 +13,8 @@
   --dark: #002843;
   --rule: rgba(12, 15, 20, .12);
   --rule-2: rgba(12, 15, 20, .07);
-  --display: "Inter Tight", "Geist", ui-sans-serif, system-ui, sans-serif;
-  --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Gilda Display", Georgia, "Times New Roman", serif;
+  --sans: "Fira Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --m: clamp(16px, 3.6vw, 56px);
   --max: 1360px;
   --bar: 96px;
@@ -689,3 +689,36 @@ body { background: var(--paper); }
 .seals .seal-t span { color: var(--ink-2); }
 .seals .aw-seals span { color: var(--ink); }
 .seals .aw-seals img { border-color: var(--paper); }
+
+/* original site fonts (owner request 2026-12-02): Gilda Display has one weight, so headings stay regular with normal spacing */
+.assoc b,
+.db .h3,
+.ex-t b,
+.f-off h3,
+.foot-name,
+.h2,
+.ix-t b,
+.ledger dd,
+.lines b,
+.mast-h,
+.mast-name,
+.member .h3,
+.menu-open .nav > a,
+.mp-q p,
+.n-close,
+.n-kicker,
+.n-lead p:first-child:not(.n-kicker),
+.nb .h3,
+.off h3,
+.pc-name,
+.plist .y,
+.rich h3,
+.seal-t b,
+.svc-h .h3,
+.tc-t b,
+.td-side .h3,
+.tg-h,
+.w-n,
+.widget .h3,
+.h1 { font-weight: 400 !important; letter-spacing: -.005em !important; }
+body { font-weight: 300; }
